@@ -152,7 +152,7 @@
             margin-bottom: 6px;
         }
 
-        select, input[type="text"], input[type="password"] {
+        select, input[type="text"], input[type="password"], input[type="datetime-local"] {
             width: 100%;
             padding: 10px;
             border: 1px solid var(--border);
@@ -219,6 +219,11 @@
 
         .btn:hover {
             background: var(--primary-hover);
+        }
+
+        .btn:disabled {
+            background: #a0aec0 !important;
+            cursor: not-allowed;
         }
 
         .btn-danger {
@@ -306,6 +311,18 @@
             cursor: pointer;
         }
 
+        .closed-banner {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.98rem;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -375,195 +392,202 @@
     <div id="tab-order" class="card">
         <h3>餐點登記</h3>
         
-        <div class="form-group">
-            <label>1. 選擇姓名：</label>
-            <select id="user-name">
-                <option value="">-- 請選擇名字 --</option>
-            </select>
+        <!-- 點餐關閉提示橫幅 -->
+        <div id="closed-banner" class="closed-banner hidden">
+            <i data-lucide="lock" class="icon"></i> 點餐登記已截止！如有修改或補點需求，請聯繫管理員。
         </div>
 
-        <div class="form-group">
-            <label>2. 是否出席聚餐？</label>
-            <div class="radio-group">
-                <label class="radio-label"><input type="radio" name="attendance" value="attend" checked onchange="toggleAttendanceForm()"> 參加</label>
-                <label class="radio-label"><input type="radio" name="attendance" value="absent" onchange="toggleAttendanceForm()"> 無法參加</label>
-            </div>
-        </div>
-
-        <!-- 點餐詳細內容區塊 -->
-        <div id="meal-selection-area">
+        <fieldset id="order-form-fieldset" style="border: none; padding: 0; margin: 0;">
             <div class="form-group">
-                <label>3. 選擇主餐 (單人份)：</label>
-                <select id="main-dish" onchange="calculateTotal()">
-                    <option value="348">素食養生鮮菇鍋 ($348)</option>
-                    <option value="348">鮮菇蔬菜鍋 ($348)</option>
-                    <option value="318">櫻桃鴨肉火鍋 ($318)</option>
-                    <option value="308">梅花豬肉火鍋 ($308)</option>
-                    <option value="318">鯛魚火鍋 ($318)</option>
-                    <option value="328">鱸魚火鍋 ($328)</option>
-                    <option value="358">鮭魚火鍋 ($358)</option>
-                    <option value="318">土雞腿肉火鍋 ($318)</option>
-                    <option value="318">培根牛肉火鍋 ($318)</option>
-                    <option value="378">板腱牛肉火鍋 ($378)</option>
-                    <option value="328">培根豬肉火鍋 ($328)</option>
-                    <option value="388">海鮮火鍋 ($388)</option>
-                    <option value="348">羊雪花肉鍋 ($348)</option>
-                    <option value="418">牛五花火鍋 ($418)</option>
-                    <option value="418">沙朗牛肉火鍋 ($418)</option>
-                    <option value="418">雪花牛肉火鍋 ($418)</option>
-                    <option value="418">伊比利梅花豬肉火鍋 ($418)</option>
-                    <option value="498">霜降牛小排火鍋 ($498)</option>
-                    <option value="428">松坂豬肉鍋 ($428)</option>
-                    <option value="528">海陸火鍋 ($528)</option>
-                    <option value="308">韓式銅盤烤肉豬 ($308)</option>
-                    <option value="338">韓式銅盤烤肉牛 ($338)</option>
-                    <option value="358">火烤兩吃豬 ($358)</option>
-                    <option value="408">火烤兩吃牛 ($408)</option>
+                <label>1. 選擇姓名：</label>
+                <select id="user-name">
+                    <option value="">-- 請選擇名字 --</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>4. 選擇湯底：</label>
-                <select id="soup-base" onchange="calculateTotal()">
-                    <option value="0">招牌原味高湯 (+$0)</option>
-                    <option value="10">石頭炒鍋 (+$10)</option>
-                    <option value="68">養生藥膳 (+$68)</option>
-                    <option value="68">日式咖哩 (+$68)</option>
-                    <option value="68">法式香草牛奶 (+$68)</option>
-                    <option value="78">韓式泡菜 (+$78)</option>
-                    <option value="78">昆布味噌 (+$78)</option>
-                    <option value="78">蕃茄酸辣 (+$78)</option>
-                    <option value="78">東北酸菜 (+$78)</option>
-                    <option value="98">精燉茴香麻辣 (+$98)</option>
-                    <option value="88">炒鍋-魷魚蒜香 (+$88)</option>
-                    <option value="88">炒鍋-麻油爆香 (+$88)</option>
-                    <option value="88">炒鍋-蒜頭蛤仔 (+$88)</option>
-                    <option value="88">炒鍋-絲瓜蛤仔 (+$88)</option>
-                    <option value="88">炒鍋-燒酒蛤仔 (+$88)</option>
-                    <option value="88">炒鍋-剝皮辣椒蛤仔 (+$88)</option>
-                    <option value="80">炒鍋加炒土雞佛 (+$80)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>5. 附餐選擇：</label>
-                <select id="side-dish" onchange="calculateTotal()">
-                    <option value="0">白飯 (+$0)</option>
-                    <option value="2">冬粉 (換+$2)</option>
-                    <option value="5">王子麵 (換+$5)</option>
-                    <option value="10">烏龍麵 (換+$10)</option>
-                    <option value="10">蒸煮麵 (換+$10)</option>
-                    <option value="6">洗選蛋 (換+$6)</option>
-                    <option value="15">銷魂滷肉飯 (換+$15)</option>
-                </select>
-            </div>
-
-            <!-- 單點加購區 -->
-            <div class="form-group">
-                <label>6. <i data-lucide="plus" class="icon"></i> 單點加購區（點擊展開各類別）：</label>
-                <div class="addon-group">
-                    <details>
-                        <summary><i data-lucide="drumstick" class="icon"></i> 單點肉片</summary>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-item"><input type="checkbox" data-name="梅花豬肉片150g" value="150" class="addon-cb" onchange="calculateTotal()"> 梅花豬肉片 150g ($150)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="櫻桃鴨肉片150g" value="160" class="addon-cb" onchange="calculateTotal()"> 櫻桃鴨肉片 150g ($160)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="板腱牛肉150g" value="200" class="addon-cb" onchange="calculateTotal()"> 板腱牛肉 150g ($200)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="土雞腿肉150g" value="160" class="addon-cb" onchange="calculateTotal()"> 土雞腿肉 150g ($160)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="培根牛肉片150g" value="160" class="addon-cb" onchange="calculateTotal()"> 培根牛肉片 150g ($160)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="培根豬肉150g" value="170" class="addon-cb" onchange="calculateTotal()"> 培根豬肉 150g ($170)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="羊雪花肉片150g" value="170" class="addon-cb" onchange="calculateTotal()"> 羊雪花肉片 150g ($170)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="牛五花150g" value="260" class="addon-cb" onchange="calculateTotal()"> 牛五花 150g ($260)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="沙朗牛肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 沙朗牛肉片 150g ($260)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="雪花牛肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 雪花牛肉片 150g ($260)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="霜降牛小排150g" value="340" class="addon-cb" onchange="calculateTotal()"> 霜降牛小排 150g ($340)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="松坂豬150g" value="260" class="addon-cb" onchange="calculateTotal()"> 松坂豬 150g ($260)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="伊比利梅花豬肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 伊比利梅花豬肉片 150g ($260)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="土雞佛100g" value="168" class="addon-cb" onchange="calculateTotal()"> 土雞佛 100g ($168)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="烤肉豬200g含醬汁" value="160" class="addon-cb" onchange="calculateTotal()"> 烤肉豬 200g含醬汁 ($160)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="烤肉牛200g含醬汁" value="170" class="addon-cb" onchange="calculateTotal()"> 烤肉牛 200g含醬汁 ($170)</label>
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary><i data-lucide="soup" class="icon"></i> 單點火鍋料</summary>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-item"><input type="checkbox" data-name="豆腐 5個" value="48" class="addon-cb" onchange="calculateTotal()"> 豆腐 5個 ($48)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="凍豆腐 4個" value="45" class="addon-cb" onchange="calculateTotal()"> 凍豆腐 4個 ($45)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="油豆腐" value="45" class="addon-cb" onchange="calculateTotal()"> 油豆腐 ($45)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="米血糕 4個" value="48" class="addon-cb" onchange="calculateTotal()"> 米血糕 4個 ($48)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="甜不辣 5個" value="45" class="addon-cb" onchange="calculateTotal()"> 甜不辣 5個 ($45)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="魚包蛋 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚包蛋 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="麻糬燒(花生) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 麻糬燒(花生) 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="蟹味棒 3條" value="54" class="addon-cb" onchange="calculateTotal()"> 蟹味棒 3條 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="麻糬燒(芝麻) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 麻糬燒(芝麻) 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="起士塊(心) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 起士塊(心) 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="起士球(球) 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 起士球(球) 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="豆皮 8片" value="60" class="addon-cb" onchange="calculateTotal()"> 豆皮 8片 ($60)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="雞肉香腸 5條" value="54" class="addon-cb" onchange="calculateTotal()"> 雞肉香腸 5條 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="芋頭 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芋頭 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="魚餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚餃 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="燕餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 燕餃 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="蛋餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 蛋餃 4個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="手工大貢丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 手工大貢丸 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="香菇貢丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 香菇貢丸 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="龍蝦沙拉 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 龍蝦沙拉 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="芹菜鮮肉丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芹菜鮮肉丸 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="魚卵沙拉 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚卵沙拉 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="芋頭鮮肉丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芋頭鮮肉丸 3個 ($54)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="老油條" value="70" class="addon-cb" onchange="calculateTotal()"> 老油條 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="手打花枝漿" value="90" class="addon-cb" onchange="calculateTotal()"> 手打花枝漿 ($90)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="手打蝦仁漿" value="95" class="addon-cb" onchange="calculateTotal()"> 手打蝦仁漿 ($95)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="排骨酥" value="105" class="addon-cb" onchange="calculateTotal()"> 排骨酥 ($105)</label>
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary><i data-lucide="fish" class="icon"></i> 單點海鮮</summary>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-item"><input type="checkbox" data-name="蝦子" value="130" class="addon-cb" onchange="calculateTotal()"> 蝦子 ($130)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="中卷" value="180" class="addon-cb" onchange="calculateTotal()"> 中卷 ($180)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="蛤仔" value="109" class="addon-cb" onchange="calculateTotal()"> 蛤仔 ($109)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鯛魚片" value="158" class="addon-cb" onchange="calculateTotal()"> 鯛魚片 ($158)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鱸魚片" value="168" class="addon-cb" onchange="calculateTotal()"> 鱸魚片 ($168)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="小三鮮" value="109" class="addon-cb" onchange="calculateTotal()"> 小三鮮 ($109)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="帆立貝" value="180" class="addon-cb" onchange="calculateTotal()"> 帆立貝 ($180)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="日本干貝" value="180" class="addon-cb" onchange="calculateTotal()"> 日本干貝 ($180)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="海鮮拼盤" value="290" class="addon-cb" onchange="calculateTotal()"> 海鮮拼盤 ($290)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鮭魚" value="192" class="addon-cb" onchange="calculateTotal()"> 鮭魚 ($192)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="海大草蝦 6隻" value="418" class="addon-cb" onchange="calculateTotal()"> 海大草蝦 6隻 ($418)</label>
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary><i data-lucide="carrot" class="icon"></i> 單點蔬菜</summary>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-item"><input type="checkbox" data-name="玉米" value="75" class="addon-cb" onchange="calculateTotal()"> 玉米 ($75)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="金針菇" value="70" class="addon-cb" onchange="calculateTotal()"> 金針菇 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="香菇" value="70" class="addon-cb" onchange="calculateTotal()"> 香菇 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="高麗菜" value="80" class="addon-cb" onchange="calculateTotal()"> 高麗菜 ($80)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="青江菜" value="80" class="addon-cb" onchange="calculateTotal()"> 青江菜 ($80)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="玉米筍" value="75" class="addon-cb" onchange="calculateTotal()"> 玉米筍 ($75)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鴻喜菇" value="70" class="addon-cb" onchange="calculateTotal()"> 鴻喜菇 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="冰玉娃娃菜" value="80" class="addon-cb" onchange="calculateTotal()"> 冰玉娃娃菜 ($80)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="花椰菜" value="80" class="addon-cb" onchange="calculateTotal()"> 花椰菜 ($80)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="泡菜" value="75" class="addon-cb" onchange="calculateTotal()"> 泡菜 ($75)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="南瓜" value="70" class="addon-cb" onchange="calculateTotal()"> 南瓜 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="大陸妹" value="80" class="addon-cb" onchange="calculateTotal()"> 大陸妹 ($80)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="杏鮑菇" value="70" class="addon-cb" onchange="calculateTotal()"> 杏鮑菇 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="絲瓜切片" value="70" class="addon-cb" onchange="calculateTotal()"> 絲瓜切片 ($70)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鮮菇拼盤" value="140" class="addon-cb" onchange="calculateTotal()"> 鮮菇拼盤 ($140)</label>
-                            <label class="checkbox-item"><input type="checkbox" data-name="鮮脆水蓮" value="75" class="addon-cb" onchange="calculateTotal()"> 鮮脆水蓮 ($75)</label>
-                        </div>
-                    </details>
+                <label>2. 是否出席聚餐？</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="attendance" value="attend" checked onchange="toggleAttendanceForm()"> 參加</label>
+                    <label class="radio-label"><input type="radio" name="attendance" value="absent" onchange="toggleAttendanceForm()"> 無法參加</label>
                 </div>
             </div>
 
-            <div class="price-box">
-                預計個人總金額：$<span id="total-price">348</span>
-            </div>
-        </div>
+            <!-- 點餐詳細內容區塊 -->
+            <div id="meal-selection-area">
+                <div class="form-group">
+                    <label>3. 選擇主餐 (單人份)：</label>
+                    <select id="main-dish" onchange="calculateTotal()">
+                        <option value="348">素食養生鮮菇鍋 ($348)</option>
+                        <option value="348">鮮菇蔬菜鍋 ($348)</option>
+                        <option value="318">櫻桃鴨肉火鍋 ($318)</option>
+                        <option value="308">梅花豬肉火鍋 ($308)</option>
+                        <option value="318">鯛魚火鍋 ($318)</option>
+                        <option value="328">鱸魚火鍋 ($328)</option>
+                        <option value="358">鮭魚火鍋 ($358)</option>
+                        <option value="318">土雞腿肉火鍋 ($318)</option>
+                        <option value="318">培根牛肉火鍋 ($318)</option>
+                        <option value="378">板腱牛肉火鍋 ($378)</option>
+                        <option value="328">培根豬肉火鍋 ($328)</option>
+                        <option value="388">海鮮火鍋 ($388)</option>
+                        <option value="348">羊雪花肉鍋 ($348)</option>
+                        <option value="418">牛五花火鍋 ($418)</option>
+                        <option value="418">沙朗牛肉火鍋 ($418)</option>
+                        <option value="418">雪花牛肉火鍋 ($418)</option>
+                        <option value="418">伊比利梅花豬肉火鍋 ($418)</option>
+                        <option value="498">霜降牛小排火鍋 ($498)</option>
+                        <option value="428">松坂豬肉鍋 ($428)</option>
+                        <option value="528">海陸火鍋 ($528)</option>
+                        <option value="308">韓式銅盤烤肉豬 ($308)</option>
+                        <option value="338">韓式銅盤烤肉牛 ($338)</option>
+                        <option value="358">火烤兩吃豬 ($358)</option>
+                        <option value="408">火烤兩吃牛 ($408)</option>
+                    </select>
+                </div>
 
-        <button class="btn" style="width: 100%; margin-top: 15px; font-size: 1.05rem;" onclick="submitOrder()">提交登記內容</button>
+                <div class="form-group">
+                    <label>4. 選擇湯底：</label>
+                    <select id="soup-base" onchange="calculateTotal()">
+                        <option value="0">招牌原味高湯 (+$0)</option>
+                        <option value="10">石頭炒鍋 (+$10)</option>
+                        <option value="68">養生藥膳 (+$68)</option>
+                        <option value="68">日式咖哩 (+$68)</option>
+                        <option value="68">法式香草牛奶 (+$68)</option>
+                        <option value="78">韓式泡菜 (+$78)</option>
+                        <option value="78">昆布味噌 (+$78)</option>
+                        <option value="78">蕃茄酸辣 (+$78)</option>
+                        <option value="78">東北酸菜 (+$78)</option>
+                        <option value="98">精燉茴香麻辣 (+$98)</option>
+                        <option value="88">炒鍋-魷魚蒜香 (+$88)</option>
+                        <option value="88">炒鍋-麻油爆香 (+$88)</option>
+                        <option value="88">炒鍋-蒜頭蛤仔 (+$88)</option>
+                        <option value="88">炒鍋-絲瓜蛤仔 (+$88)</option>
+                        <option value="88">炒鍋-燒酒蛤仔 (+$88)</option>
+                        <option value="88">炒鍋-剝皮辣椒蛤仔 (+$88)</option>
+                        <option value="80">炒鍋加炒土雞佛 (+$80)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>5. 附餐選擇：</label>
+                    <select id="side-dish" onchange="calculateTotal()">
+                        <option value="0">白飯 (+$0)</option>
+                        <option value="2">冬粉 (換+$2)</option>
+                        <option value="5">王子麵 (換+$5)</option>
+                        <option value="10">烏龍麵 (換+$10)</option>
+                        <option value="10">蒸煮麵 (換+$10)</option>
+                        <option value="6">洗選蛋 (換+$6)</option>
+                        <option value="15">銷魂滷肉飯 (換+$15)</option>
+                    </select>
+                </div>
+
+                <!-- 單點加購區 -->
+                <div class="form-group">
+                    <label>6. <i data-lucide="plus" class="icon"></i> 單點加購區（點擊展開各類別）：</label>
+                    <div class="addon-group">
+                        <details>
+                            <summary><i data-lucide="drumstick" class="icon"></i> 單點肉片</summary>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item"><input type="checkbox" data-name="梅花豬肉片150g" value="150" class="addon-cb" onchange="calculateTotal()"> 梅花豬肉片 150g ($150)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="櫻桃鴨肉片150g" value="160" class="addon-cb" onchange="calculateTotal()"> 櫻桃鴨肉片 150g ($160)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="板腱牛肉150g" value="200" class="addon-cb" onchange="calculateTotal()"> 板腱牛肉 150g ($200)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="土雞腿肉150g" value="160" class="addon-cb" onchange="calculateTotal()"> 土雞腿肉 150g ($160)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="培根牛肉片150g" value="160" class="addon-cb" onchange="calculateTotal()"> 培根牛肉片 150g ($160)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="培根豬肉150g" value="170" class="addon-cb" onchange="calculateTotal()"> 培根豬肉 150g ($170)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="羊雪花肉片150g" value="170" class="addon-cb" onchange="calculateTotal()"> 羊雪花肉片 150g ($170)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="牛五花150g" value="260" class="addon-cb" onchange="calculateTotal()"> 牛五花 150g ($260)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="沙朗牛肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 沙朗牛肉片 150g ($260)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="雪花牛肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 雪花牛肉片 150g ($260)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="霜降牛小排150g" value="340" class="addon-cb" onchange="calculateTotal()"> 霜降牛小排 150g ($340)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="松坂豬150g" value="260" class="addon-cb" onchange="calculateTotal()"> 松坂豬 150g ($260)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="伊比利梅花豬肉片150g" value="260" class="addon-cb" onchange="calculateTotal()"> 伊比利梅花豬肉片 150g ($260)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="土雞佛100g" value="168" class="addon-cb" onchange="calculateTotal()"> 土雞佛 100g ($168)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="烤肉豬200g含醬汁" value="160" class="addon-cb" onchange="calculateTotal()"> 烤肉豬 200g含醬汁 ($160)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="烤肉牛200g含醬汁" value="170" class="addon-cb" onchange="calculateTotal()"> 烤肉牛 200g含醬汁 ($170)</label>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary><i data-lucide="soup" class="icon"></i> 單點火鍋料</summary>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item"><input type="checkbox" data-name="豆腐 5個" value="48" class="addon-cb" onchange="calculateTotal()"> 豆腐 5個 ($48)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="凍豆腐 4個" value="45" class="addon-cb" onchange="calculateTotal()"> 凍豆腐 4個 ($45)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="油豆腐" value="45" class="addon-cb" onchange="calculateTotal()"> 油豆腐 ($45)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="米血糕 4個" value="48" class="addon-cb" onchange="calculateTotal()"> 米血糕 4個 ($48)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="甜不辣 5個" value="45" class="addon-cb" onchange="calculateTotal()"> 甜不辣 5個 ($45)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="魚包蛋 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚包蛋 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="麻糬燒(花生) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 麻糬燒(花生) 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="蟹味棒 3條" value="54" class="addon-cb" onchange="calculateTotal()"> 蟹味棒 3條 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="麻糬燒(芝麻) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 麻糬燒(芝麻) 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="起士塊(心) 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 起士塊(心) 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="起士球(球) 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 起士球(球) 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="豆皮 8片" value="60" class="addon-cb" onchange="calculateTotal()"> 豆皮 8片 ($60)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="雞肉香腸 5條" value="54" class="addon-cb" onchange="calculateTotal()"> 雞肉香腸 5條 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="芋頭 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芋頭 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="魚餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚餃 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="燕餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 燕餃 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="蛋餃 4個" value="54" class="addon-cb" onchange="calculateTotal()"> 蛋餃 4個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="手工大貢丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 手工大貢丸 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="香菇貢丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 香菇貢丸 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="龍蝦沙拉 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 龍蝦沙拉 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="芹菜鮮肉丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芹菜鮮肉丸 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="魚卵沙拉 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 魚卵沙拉 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="芋頭鮮肉丸 3個" value="54" class="addon-cb" onchange="calculateTotal()"> 芋頭鮮肉丸 3個 ($54)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="老油條" value="70" class="addon-cb" onchange="calculateTotal()"> 老油條 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="手打花枝漿" value="90" class="addon-cb" onchange="calculateTotal()"> 手打花枝漿 ($90)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="手打蝦仁漿" value="95" class="addon-cb" onchange="calculateTotal()"> 手打蝦仁漿 ($95)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="排骨酥" value="105" class="addon-cb" onchange="calculateTotal()"> 排骨酥 ($105)</label>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary><i data-lucide="fish" class="icon"></i> 單點海鮮</summary>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item"><input type="checkbox" data-name="蝦子" value="130" class="addon-cb" onchange="calculateTotal()"> 蝦子 ($130)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="中卷" value="180" class="addon-cb" onchange="calculateTotal()"> 中卷 ($180)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="蛤仔" value="109" class="addon-cb" onchange="calculateTotal()"> 蛤仔 ($109)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鯛魚片" value="158" class="addon-cb" onchange="calculateTotal()"> 鯛魚片 ($158)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鱸魚片" value="168" class="addon-cb" onchange="calculateTotal()"> 鱸魚片 ($168)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="小三鮮" value="109" class="addon-cb" onchange="calculateTotal()"> 小三鮮 ($109)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="帆立貝" value="180" class="addon-cb" onchange="calculateTotal()"> 帆立貝 ($180)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="日本干貝" value="180" class="addon-cb" onchange="calculateTotal()"> 日本干貝 ($180)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="海鮮拼盤" value="290" class="addon-cb" onchange="calculateTotal()"> 海鮮拼盤 ($290)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鮭魚" value="192" class="addon-cb" onchange="calculateTotal()"> 鮭魚 ($192)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="海大草蝦 6隻" value="418" class="addon-cb" onchange="calculateTotal()"> 海大草蝦 6隻 ($418)</label>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary><i data-lucide="carrot" class="icon"></i> 單點蔬菜</summary>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item"><input type="checkbox" data-name="玉米" value="75" class="addon-cb" onchange="calculateTotal()"> 玉米 ($75)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="金針菇" value="70" class="addon-cb" onchange="calculateTotal()"> 金針菇 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="香菇" value="70" class="addon-cb" onchange="calculateTotal()"> 香菇 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="高麗菜" value="80" class="addon-cb" onchange="calculateTotal()"> 高麗菜 ($80)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="青江菜" value="80" class="addon-cb" onchange="calculateTotal()"> 青江菜 ($80)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="玉米筍" value="75" class="addon-cb" onchange="calculateTotal()"> 玉米筍 ($75)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鴻喜菇" value="70" class="addon-cb" onchange="calculateTotal()"> 鴻喜菇 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="冰玉娃娃菜" value="80" class="addon-cb" onchange="calculateTotal()"> 冰玉娃娃菜 ($80)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="花椰菜" value="80" class="addon-cb" onchange="calculateTotal()"> 花椰菜 ($80)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="泡菜" value="75" class="addon-cb" onchange="calculateTotal()"> 泡菜 ($75)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="南瓜" value="70" class="addon-cb" onchange="calculateTotal()"> 南瓜 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="大陸妹" value="80" class="addon-cb" onchange="calculateTotal()"> 大陸妹 ($80)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="杏鮑菇" value="70" class="addon-cb" onchange="calculateTotal()"> 杏鮑菇 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="絲瓜切片" value="70" class="addon-cb" onchange="calculateTotal()"> 絲瓜切片 ($70)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鮮菇拼盤" value="140" class="addon-cb" onchange="calculateTotal()"> 鮮菇拼盤 ($140)</label>
+                                <label class="checkbox-item"><input type="checkbox" data-name="鮮脆水蓮" value="75" class="addon-cb" onchange="calculateTotal()"> 鮮脆水蓮 ($75)</label>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    預計個人總金額：$<span id="total-price">348</span>
+                </div>
+            </div>
+
+            <button id="submit-order-btn" class="btn" style="width: 100%; margin-top: 15px; font-size: 1.05rem;" onclick="submitOrder()">提交登記內容</button>
+        </fieldset>
     </div>
 
     <!-- Tab 2: 已登記點餐與不出席名單 -->
@@ -581,6 +605,26 @@
             <div style="display: flex; gap: 8px;">
                 <button class="btn" style="background: #dd6b20; font-size: 0.85rem;" onclick="copyUnsubmitted()"><i data-lucide="copy" class="icon"></i> 一鍵複製未登記名單</button>
                 <button class="btn" style="background: #2b6cb0; font-size: 0.85rem;" onclick="exportToExcel()"><i data-lucide="file-spreadsheet" class="icon"></i> 匯出 Excel</button>
+            </div>
+        </div>
+
+        <!-- 點餐截止時間與開關控制區 -->
+        <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+            <h4 style="margin-top:0; margin-bottom:10px; color: #2b6cb0; font-size: 0.98rem;"><i data-lucide="clock" class="icon"></i> 點餐開關與截止時間設定</h4>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 220px;">
+                    <label style="font-size: 0.85rem; font-weight: bold; color: #4a5568;">設定自動截止時間：</label>
+                    <input type="datetime-local" id="admin-deadline-input" style="padding: 5px 8px; font-size: 0.88rem; margin-top: 4px;">
+                </div>
+                <div style="display: flex; gap: 8px; align-items: flex-end; margin-top: 15px;">
+                    <button class="btn" style="padding: 7px 12px; font-size: 0.85rem;" onclick="saveDeadlineSetting()">儲存時間</button>
+                    <button id="admin-toggle-status-btn" class="btn" style="padding: 7px 12px; font-size: 0.85rem; background: #319795;" onclick="toggleManualOrderStatus()">
+                        切換為：關閉點餐
+                    </button>
+                </div>
+            </div>
+            <div id="admin-status-tip" style="font-size: 0.82rem; color: #4a5568; margin-top: 8px; font-weight: bold;">
+                目前的點餐狀態：載入中...
             </div>
         </div>
 
@@ -700,6 +744,10 @@
     ];
 
     let ordersMap = {};
+    let systemConfig = {
+        isOpen: true,
+        deadline: ""
+    };
     let isAdminLoggedIn = false;
     let confirmCallback = null;
 
@@ -731,6 +779,7 @@
 
     function listenToDatabase() {
         if (isFirebaseReady) {
+            // 1. 監聽點餐紀錄
             db.collection("hotpot_orders").onSnapshot(snapshot => {
                 ordersMap = {};
                 snapshot.forEach(doc => {
@@ -739,6 +788,103 @@
                 renderPublicList();
                 if (isAdminLoggedIn) renderAdminPanel();
             });
+
+            // 2. 監聽系統設定 (點餐開關與時間)
+            db.collection("system_settings").doc("config").onSnapshot(doc => {
+                if (doc.exists) {
+                    systemConfig = doc.data();
+                } else {
+                    systemConfig = { isOpen: true, deadline: "" };
+                }
+                updateOrderFormStatusUI();
+                if (isAdminLoggedIn) renderAdminConfigUI();
+            });
+        } else {
+            updateOrderFormStatusUI();
+        }
+    }
+
+    // 判斷當前是否允許點餐
+    function isOrderOpen() {
+        if (!systemConfig.isOpen) return false;
+        if (systemConfig.deadline) {
+            const now = new Date().getTime();
+            const deadlineTime = new Date(systemConfig.deadline).getTime();
+            if (now > deadlineTime) return false;
+        }
+        return true;
+    }
+
+    // 更新「我要點餐」前台表單狀態
+    function updateOrderFormStatusUI() {
+        const open = isOrderOpen();
+        const fieldset = document.getElementById('order-form-fieldset');
+        const submitBtn = document.getElementById('submit-order-btn');
+        const closedBanner = document.getElementById('closed-banner');
+
+        if (open) {
+            fieldset.disabled = false;
+            submitBtn.disabled = false;
+            closedBanner.classList.add('hidden');
+        } else {
+            fieldset.disabled = true;
+            submitBtn.disabled = true;
+            closedBanner.classList.remove('hidden');
+        }
+        refreshIcons();
+    }
+
+    // 渲染管理員後台的開關與時間控制介面
+    function renderAdminConfigUI() {
+        const deadlineInput = document.getElementById('admin-deadline-input');
+        const toggleBtn = document.getElementById('admin-toggle-status-btn');
+        const statusTip = document.getElementById('admin-status-tip');
+
+        if (systemConfig.deadline) {
+            deadlineInput.value = systemConfig.deadline;
+        }
+
+        if (systemConfig.isOpen) {
+            toggleBtn.innerText = "切換為：手動關閉點餐";
+            toggleBtn.style.background = "#e53e3e";
+        } else {
+            toggleBtn.innerText = "切換為：手動開放點餐";
+            toggleBtn.style.background = "#319795";
+        }
+
+        let currentActiveStatus = isOrderOpen() ? "🟢 開放登記中" : "🔴 點餐已關閉";
+        let deadlineText = systemConfig.deadline ? ` (自動截止時間：${systemConfig.deadline.replace('T', ' ')})` : " (未設定自動截止時間)";
+        statusTip.innerText = `目前的點餐狀態：${currentActiveStatus}${deadlineText}`;
+    }
+
+    // 管理員：儲存截止時間
+    function saveDeadlineSetting() {
+        const deadlineVal = document.getElementById('admin-deadline-input').value;
+        systemConfig.deadline = deadlineVal;
+
+        if (isFirebaseReady) {
+            db.collection("system_settings").doc("config").set(systemConfig, { merge: true }).then(() => {
+                customAlert("截止時間已成功儲存！", "設定更新");
+            });
+        } else {
+            updateOrderFormStatusUI();
+            renderAdminConfigUI();
+            customAlert("截止時間已儲存 (單機模式)。");
+        }
+    }
+
+    // 管理員：手動開關點餐狀態
+    function toggleManualOrderStatus() {
+        systemConfig.isOpen = !systemConfig.isOpen;
+
+        if (isFirebaseReady) {
+            db.collection("system_settings").doc("config").set(systemConfig, { merge: true }).then(() => {
+                customAlert(`點餐功能已修改為：${systemConfig.isOpen ? "開放" : "強制關閉"}！`, "狀態更新");
+            });
+        } else {
+            updateOrderFormStatusUI();
+            renderAdminConfigUI();
+            customAlert(`點餐功能已修改為：${systemConfig.isOpen ? "開放" : "關閉"}`);
         }
     }
 
@@ -851,6 +997,11 @@
     }
 
     function submitOrder() {
+        if (!isOrderOpen()) {
+            customAlert("抱歉，點餐時間已截止，無法提交新的登記！", "登記關閉");
+            return;
+        }
+
         const rawNameVal = document.getElementById('user-name').value;
         if (!rawNameVal) {
             customAlert("請先選擇姓名！");
@@ -989,6 +1140,8 @@
     }
 
     function renderAdminPanel() {
+        renderAdminConfigUI();
+
         const container = document.getElementById('admin-order-list');
         container.innerHTML = "";
 
