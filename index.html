@@ -9,6 +9,9 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
 
+    <!-- 步驟 1: 引入 Notion 風格 Lucide 圖示庫 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         :root {
             --bg: #f8f7f4;
@@ -39,6 +42,15 @@
         .container {
             max-width: 850px;
             margin: 0 auto;
+        }
+
+        /* 步驟 3: Notion 風格 Icon 對齊樣式 */
+        .icon {
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.15em;
+            display: inline-block;
+            stroke-width: 2.2;
         }
 
         .header {
@@ -77,7 +89,6 @@
             flex-shrink: 0;
         }
 
-        /* 手機版優化 header 排版 */
         @media (max-width: 500px) {
             .header {
                 flex-direction: column;
@@ -300,7 +311,6 @@
             display: none !important;
         }
 
-        /* 自訂管理員登入彈窗 (Modal) */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -335,22 +345,31 @@
 <body>
 
 <div class="container">
+    <!-- 步驟 2: 替換為 data-lucide 圖示 -->
     <div class="header">
         <div class="header-title-group">
             <h1>115Q3斗六廠廠聚</h1>
             <div class="header-sub-info">
-                <span>📅 時間：08/10 12:00</span>
-                <span>📍 地點：一品香火鍋</span>
-                <span>💵 廠聚費用每位夥伴補助300元</span>
+                <span><i data-lucide="calendar" class="icon"></i> 時間：08/10 12:00</span>
+                <span><i data-lucide="map-pin" class="icon"></i> 地點：一品香火鍋</span>
+                <span><i data-lucide="banknote" class="icon"></i> 廠聚費用每位夥伴補助300元</span>
             </div>
         </div>
-        <button id="admin-login-btn" class="btn" onclick="toggleAdmin()">✪管理員登入</button>
+        <button id="admin-login-btn" class="btn" onclick="toggleAdmin()">
+            <i data-lucide="key-round" class="icon"></i> 管理員登入
+        </button>
     </div>
 
     <div class="tabs">
-        <button class="tab-btn active" id="btn-tab-order" onclick="switchTab('order')">📝 我要點餐</button>
-        <button class="tab-btn" id="btn-tab-list" onclick="switchTab('list')">📋 餐點確認</button>
-        <button class="tab-btn admin-tab hidden" id="btn-tab-admin" onclick="switchTab('admin')">⚙️ 管理員後台</button>
+        <button class="tab-btn active" id="btn-tab-order" onclick="switchTab('order')">
+            <i data-lucide="pen-line" class="icon"></i> 我要點餐
+        </button>
+        <button class="tab-btn" id="btn-tab-list" onclick="switchTab('list')">
+            <i data-lucide="clipboard-check" class="icon"></i> 餐點確認
+        </button>
+        <button class="tab-btn admin-tab hidden" id="btn-tab-admin" onclick="switchTab('admin')">
+            <i data-lucide="settings" class="icon"></i> 管理員後台
+        </button>
     </div>
 
     <!-- Tab 1: 我要點餐 -->
@@ -367,8 +386,8 @@
         <div class="form-group">
             <label>2. 是否出席聚餐？</label>
             <div class="radio-group">
-                <label class="radio-label"><input type="radio" name="attendance" value="attend" checked onchange="toggleAttendanceForm()"> 參加</label>
-                <label class="radio-label"><input type="radio" name="attendance" value="absent" onchange="toggleAttendanceForm()"> 無法參加 (不出席)</label>
+                <label class="radio-label"><input type="radio" name="attendance" value="attend" checked onchange="toggleAttendanceForm()"> 🟢 參加</label>
+                <label class="radio-label"><input type="radio" name="attendance" value="absent" onchange="toggleAttendanceForm()"> 🔴 無法參加 (不出席)</label>
             </div>
         </div>
 
@@ -442,10 +461,10 @@
 
             <!-- 單點加購區 -->
             <div class="form-group">
-                <label>6. ➕ 單點加購區（點擊展開各類別）：</label>
+                <label>6. <i data-lucide="plus" class="icon"></i> 單點加購區（點擊展開各類別）：</label>
                 <div class="addon-group">
                     <details>
-                        <summary>🥩 單點肉片</summary>
+                        <summary><i data-lucide="drumstick" class="icon"></i> 單點肉片</summary>
                         <div class="checkbox-grid">
                             <label class="checkbox-item"><input type="checkbox" data-name="梅花豬肉片150g" value="150" class="addon-cb" onchange="calculateTotal()"> 梅花豬肉片 150g ($150)</label>
                             <label class="checkbox-item"><input type="checkbox" data-name="櫻桃鴨肉片150g" value="160" class="addon-cb" onchange="calculateTotal()"> 櫻桃鴨肉片 150g ($160)</label>
@@ -467,7 +486,7 @@
                     </details>
 
                     <details>
-                        <summary>🍡 單點火鍋料</summary>
+                        <summary><i data-lucide="soup" class="icon"></i> 單點火鍋料</summary>
                         <div class="checkbox-grid">
                             <label class="checkbox-item"><input type="checkbox" data-name="豆腐 5個" value="48" class="addon-cb" onchange="calculateTotal()"> 豆腐 5個 ($48)</label>
                             <label class="checkbox-item"><input type="checkbox" data-name="凍豆腐 4個" value="45" class="addon-cb" onchange="calculateTotal()"> 凍豆腐 4個 ($45)</label>
@@ -500,7 +519,7 @@
                     </details>
 
                     <details>
-                        <summary>🦐 單點海鮮</summary>
+                        <summary><i data-lucide="fish" class="icon"></i> 單點海鮮</summary>
                         <div class="checkbox-grid">
                             <label class="checkbox-item"><input type="checkbox" data-name="蝦子" value="130" class="addon-cb" onchange="calculateTotal()"> 蝦子 ($130)</label>
                             <label class="checkbox-item"><input type="checkbox" data-name="中卷" value="180" class="addon-cb" onchange="calculateTotal()"> 中卷 ($180)</label>
@@ -517,7 +536,7 @@
                     </details>
 
                     <details>
-                        <summary>🥬 單點蔬菜</summary>
+                        <summary><i data-lucide="carrot" class="icon"></i> 單點蔬菜</summary>
                         <div class="checkbox-grid">
                             <label class="checkbox-item"><input type="checkbox" data-name="玉米" value="75" class="addon-cb" onchange="calculateTotal()"> 玉米 ($75)</label>
                             <label class="checkbox-item"><input type="checkbox" data-name="金針菇" value="70" class="addon-cb" onchange="calculateTotal()"> 金針菇 ($70)</label>
@@ -550,7 +569,7 @@
 
     <!-- Tab 2: 已登記點餐與不出席名單 -->
     <div id="tab-list" class="card hidden">
-        <h3>📋 餐點確認</h3>
+        <h3><i data-lucide="clipboard-list" class="icon"></i> 餐點確認</h3>
         <div id="order-list-container">
             <!-- 動態渲染 -->
         </div>
@@ -559,16 +578,16 @@
     <!-- Tab 3: 管理員專屬後台頁面 -->
     <div id="tab-admin" class="card hidden">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-            <h3 style="color: #2b6cb0; margin:0;">⚙️ 管理員控制台</h3>
+            <h3 style="color: #2b6cb0; margin:0;"><i data-lucide="sliders" class="icon"></i> 管理員控制台</h3>
             <div style="display: flex; gap: 8px;">
-                <button class="btn" style="background: #dd6b20; font-size: 0.85rem;" onclick="copyUnsubmitted()">一鍵複製未登記名單</button>
-                <button class="btn" style="background: #2b6cb0; font-size: 0.85rem;" onclick="exportToExcel()">📊 匯出 Excel</button>
+                <button class="btn" style="background: #dd6b20; font-size: 0.85rem;" onclick="copyUnsubmitted()"><i data-lucide="copy" class="icon"></i> 一鍵複製未登記名單</button>
+                <button class="btn" style="background: #2b6cb0; font-size: 0.85rem;" onclick="exportToExcel()"><i data-lucide="file-spreadsheet" class="icon"></i> 匯出 Excel</button>
             </div>
         </div>
 
         <!-- 篩選列 -->
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; background: #f1f5f9; padding: 10px 12px; border-radius: 8px;">
-            <label style="font-weight: bold; font-size: 0.9rem; white-space: nowrap;">🔍 狀態篩選：</label>
+            <label style="font-weight: bold; font-size: 0.9rem; white-space: nowrap;"><i data-lucide="search" class="icon"></i> 狀態篩選：</label>
             <select id="admin-filter" style="padding: 6px 10px; font-size: 0.9rem;" onchange="renderAdminPanel()">
                 <option value="all">全部狀態 (依 已填寫出席 > 已填寫不出席 > 未填寫 排序)</option>
                 <option value="attended">已填寫 (出席)</option>
@@ -579,7 +598,7 @@
 
         <!-- 新增人員區 -->
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; background: #f1f5f9; padding: 10px 12px; border-radius: 8px;">
-            <label style="font-weight: bold; font-size: 0.9rem; white-space: nowrap;">➕ 新增人員：</label>
+            <label style="font-weight: bold; font-size: 0.9rem; white-space: nowrap;"><i data-lucide="user-plus" class="icon"></i> 新增人員：</label>
             <input type="text" id="new-name" placeholder="英文名字 (例: Alex)" style="padding: 6px 10px; font-size: 0.9rem; flex: 1;">
             <select id="new-dept" style="padding: 6px 10px; font-size: 0.9rem; width: 150px;">
                 <option value="斗六廠-營運部">斗六廠-營運部</option>
@@ -596,10 +615,10 @@
     </div>
 </div>
 
-<!-- 自訂管理員登入 Modal (無網址標頭) -->
+<!-- 自訂管理員登入 Modal -->
 <div id="admin-modal" class="modal-overlay hidden">
     <div class="modal-box">
-        <h4 style="margin-top:0; margin-bottom:10px; font-size:1.1rem; color: var(--primary);">🔑 管理員驗證</h4>
+        <h4 style="margin-top:0; margin-bottom:10px; font-size:1.1rem; color: var(--primary);"><i data-lucide="key-round" class="icon"></i> 管理員驗證</h4>
         <p style="margin-bottom:12px; font-size:0.9rem; color:#666;">請輸入管理員密碼：</p>
         <input type="password" id="admin-pwd-input" placeholder="" style="margin-bottom:15px;" onkeyup="if(event.key==='Enter') submitAdminPassword()">
         <div style="display:flex; gap:10px; justify-content:flex-end;">
@@ -621,7 +640,6 @@
         measurementId: "G-QVD3M487T1"
     };
 
-    // 初始化 Firebase
     let db = null;
     let isFirebaseReady = false;
 
@@ -633,7 +651,6 @@
         console.warn("Firebase 連線初始化問題，將切換為離線暫存模式。", e);
     }
 
-    // 預設人員名單
     let masterRoster = [
         { name: "Pei", dept: "斗六廠-營運部" },
         { name: "Shainy", dept: "斗六廠-營運部" },
@@ -641,7 +658,6 @@
         { name: "Cine", dept: "斗六廠-營運部" },
         { name: "Jonathan", dept: "斗六廠-營運部" },
         { name: "Runa", dept: "斗六廠-營運部" },
-        { name: "Wei", dept: "斗六廠-營運部" },
         { name: "Hannah", dept: "斗六廠-營運部" },
         { name: "Jenny", dept: "斗六廠-會務部" },
         { name: "Bruce", dept: "斗六廠-會務部" },
@@ -660,14 +676,12 @@
         { name: "Jack", dept: "斗六廠-教練部" },
         { name: "Sian", dept: "斗六廠-教練部" },
         { name: "Bang", dept: "斗六廠-教練部" },
-        { name: "Rio", dept: "斗六廠-教練部" },
         { name: "Diego", dept: "斗六廠-教練部" }
     ];
 
     let ordersMap = {};
     let isAdminLoggedIn = false;
 
-    // 開啟實時雙向監聽（任何裝置點餐，全體實時同步）
     function listenToDatabase() {
         if (isFirebaseReady) {
             db.collection("hotpot_orders").onSnapshot(snapshot => {
@@ -772,6 +786,7 @@
             document.getElementById('tab-admin').classList.remove('hidden');
             renderAdminPanel();
         }
+        refreshIcons();
     }
 
     function calculateTotal() {
@@ -923,6 +938,7 @@
         if (!hasData) {
             container.innerHTML = "<p style='color:#888; text-align:center; padding:30px;'>目前尚無同仁完成登記。</p>";
         }
+        refreshIcons();
     }
 
     function renderAdminPanel() {
@@ -1023,6 +1039,7 @@
         if (renderedCount === 0) {
             container.innerHTML = "<p style='color:#888; text-align:center; padding:30px;'>沒有符合該篩選條件的人員。</p>";
         }
+        refreshIcons();
     }
 
     function togglePayment(name) {
@@ -1066,13 +1083,12 @@
         }
     }
 
-    // 切換管理員模式（改用自訂 Modal，無網址檔頭）
     function toggleAdmin() {
+        const loginBtn = document.getElementById('admin-login-btn');
         if (isAdminLoggedIn) {
             if (confirm("確定要登出管理員模式嗎？")) {
                 isAdminLoggedIn = false;
-                const loginBtn = document.getElementById('admin-login-btn');
-                loginBtn.innerText = "🔑 管理員登入";
+                loginBtn.innerHTML = `<i data-lucide="key-round" class="icon"></i> 管理員登入`;
                 loginBtn.style.background = "var(--primary)";
                 document.getElementById('btn-tab-admin').classList.add('hidden');
                 switchTab('order');
@@ -1081,12 +1097,12 @@
             return;
         }
 
-        // 開啟自訂 Modal
         document.getElementById('admin-pwd-input').value = "";
         document.getElementById('admin-modal').classList.remove('hidden');
         setTimeout(() => {
             document.getElementById('admin-pwd-input').focus();
         }, 100);
+        refreshIcons();
     }
 
     function closeAdminModal() {
@@ -1098,7 +1114,7 @@
         if (pwd === "8888") {
             isAdminLoggedIn = true;
             const loginBtn = document.getElementById('admin-login-btn');
-            loginBtn.innerText = "🔒 登出管理員";
+            loginBtn.innerHTML = `<i data-lucide="lock" class="icon"></i> 登出管理員`;
             loginBtn.style.background = "#2b6cb0";
             document.getElementById('btn-tab-admin').classList.remove('hidden');
             closeAdminModal();
@@ -1180,11 +1196,21 @@
         document.body.removeChild(link);
     }
 
+    // 步驟 4: 觸發 Lucide 渲染的工具函式
+    function refreshIcons() {
+        setTimeout(() => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }, 5);
+    }
+
     // 初始化
     initUserDropdown();
     calculateTotal();
     renderPublicList();
     listenToDatabase();
+    refreshIcons();
 </script>
 
 </body>
